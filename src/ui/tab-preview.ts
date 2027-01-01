@@ -71,8 +71,9 @@ export class TabPreviews {
 			} else {
 				const lifetime = owner.addChild(new Component());
 				try {
-					const rendered = target.ownerDocument.createElement('div');
-					rendered.className = 'markdown-preview-view markdown-rendered to-reading';
+					const rendered = target.ownerDocument.createDocumentFragment().createDiv({
+						cls: 'markdown-preview-view markdown-rendered to-reading',
+					});
 					await MarkdownRenderer.render(this.app, text, rendered, tab.path, lifetime);
 					if (!target.isConnected || !rendered.childElementCount) return;
 					page = rendered.cloneNode(true) as HTMLElement;

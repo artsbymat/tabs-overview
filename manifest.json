@@ -2,7 +2,7 @@
 	"id": "tabs-overview",
 	"name": "Tabs Overview",
 	"author": "Rahmat Ardiansyah",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"minAppVersion": "1.7.2",
 	"description": "Browse and switch open tabs in a visual overview.",
 	"isDesktopOnly": true

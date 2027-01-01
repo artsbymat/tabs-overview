@@ -156,9 +156,9 @@
 	backdrop-filter: none;
 }
 
-.tabs-overview-dragging,
-.tabs-overview-dragging * {
-	pointer-events: none !important;
+.modal-container.tabs-overview-dragging,
+.modal-container.tabs-overview-dragging * {
+	pointer-events: none;
 }
 
 .tabs-overview .to-grid {

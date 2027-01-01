@@ -1,6 +1,6 @@
 {
 	"name": "tabs-overview",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"description": "Browse and switch open tabs in a visual overview.",
 	"main": "main.js",
 	"type": "module",
