@@ -1,8 +1,199 @@
-/*
+.modal.tabs-overview {
+	width: 96vw;
+	max-width: 96vw;
+	height: 94vh;
+	max-height: 94vh;
+	padding: 16px;
+	background: var(--background-secondary);
+	animation: tabs-overview-in 150ms ease-out;
+}
 
-This CSS file will be included with your plugin, and
-available in the app when your plugin is enabled.
+.tabs-overview .modal-content {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	flex: 1;
+	min-height: 0;
+}
 
-If your plugin does not need CSS, delete this file.
+.tabs-overview input[type="search"] {
+	align-self: center;
+	width: min(360px, 100%);
+	flex-shrink: 0;
+}
 
-*/
+.tabs-overview .to-viewport {
+	flex: 1;
+	overflow: auto;
+	margin: 6px;
+	outline: none;
+	scrollbar-gutter: stable both-edges;
+}
+
+.tabs-overview .to-grid, .tabs-overview .to-row {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: var(--to-gap);
+}
+
+.tabs-overview .to-grid {
+	flex-direction: column;
+	min-height: 100%;
+}
+
+.tabs-overview button.to-card {
+	display: flex;
+	flex-direction: column;
+	flex: none;
+	padding: 0;
+	overflow: hidden;
+	border-radius: var(--radius-l);
+	background: var(--background-primary);
+	box-shadow: var(--shadow-s);
+}
+
+.tabs-overview button.to-card:hover,
+.tabs-overview button.to-card.is-selected {
+	box-shadow: inset 0 0 0 2px var(--interactive-accent);
+}
+
+.tabs-overview .to-preview {
+	position: relative;
+	pointer-events: none;
+	display: grid;
+	place-items: center;
+	width: 100%;
+	min-height: 0;
+	flex: 1;
+	padding: 12px;
+	overflow: hidden;
+	color: var(--text-muted);
+	--icon-size: 36px;
+}
+
+.tabs-overview .to-preview > .to-page {
+	position: absolute;
+	inset: 0;
+	margin: 0;
+	top: 50%;
+	left: 50%;
+	transform-origin: center;
+	overflow: hidden;
+	text-align: start;
+	white-space: normal;
+	color: var(--text-normal);
+	font: var(--font-text-size) / var(--line-height-normal) var(--font-text);
+	background: var(--background-primary);
+}
+
+.tabs-overview .to-preview > .to-reading {
+	padding: 32px 48px;
+}
+
+.tabs-overview button.to-card:is(:hover, .is-selected) .to-preview::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border: 2px solid var(--interactive-accent);
+	border-bottom: 0;
+	border-radius: var(--radius-l) var(--radius-l) 0 0;
+}
+
+.tabs-overview .to-label {
+	width: 100%;
+	padding: 0 10px;
+	line-height: var(--to-label);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	font-weight: var(--font-semibold);
+}
+
+@keyframes tabs-overview-in {
+	from { opacity: 0; transform: scale(0.97); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.modal.tabs-overview { animation: none; }
+}
+
+.tabs-overview [aria-current="true"] .to-label {
+	color: var(--text-accent);
+}
+
+.tabs-overview .to-tile {
+	position: relative;
+	flex: none;
+}
+
+.tabs-overview button.to-close {
+	position: absolute;
+	top: 6px;
+	right: 6px;
+	width: 26px;
+	height: 26px;
+	padding: 0;
+	border-radius: 50%;
+	background: var(--background-secondary);
+	color: var(--text-normal);
+	box-shadow: var(--shadow-s);
+	--icon-size: 16px;
+}
+
+.tabs-overview button.to-close:is(:hover, :focus-visible) {
+	background: var(--background-modifier-error);
+	color: var(--text-on-accent);
+}
+
+.tabs-overview button.to-card {
+	position: relative;
+	cursor: grab;
+}
+
+.tabs-overview-dragging {
+	opacity: 0;
+	backdrop-filter: none;
+}
+
+.tabs-overview-dragging,
+.tabs-overview-dragging * {
+	pointer-events: none !important;
+}
+
+.tabs-overview .to-grid {
+	position: relative;
+	height: 100%;
+}
+
+.tabs-overview .to-grid.has-splits {
+	display: block;
+}
+
+.tabs-overview .to-panel {
+	width: 100%;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: safe center;
+	gap: var(--to-gap);
+	overflow: auto;
+	scrollbar-width: thin;
+}
+
+.tabs-overview .has-splits .to-panel {
+	position: absolute;
+	border-radius: var(--radius-l);
+	background: var(--background-modifier-hover);
+	box-shadow: inset 0 0 0 1px var(--background-modifier-border);
+}
+
+.tabs-overview .to-panel.is-single {
+	padding: 8px;
+}
+
+.tabs-overview .to-panel.is-single :is(.to-row, .to-tile, button.to-card) {
+	width: 100%;
+	height: 100%;
+}
